@@ -1,0 +1,100 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add unified search across YouTube and music platforms with video playback",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "summary": "Implement a unified search interface that allows users to search for songs and music videos across multiple platforms including YouTube",
+      "acceptanceCriteria": [
+        "Search interface accepts text input for song or artist queries",
+        "Search results display content from YouTube and other music sources in a unified list",
+        "Each result shows source platform, title, artist, and thumbnail"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/UnifiedSearchBar.tsx",
+          "operation": "create",
+          "description": "Create a search input component with a search icon (frontend/public/assets/generated/search-icon.dim_32x32.png) that accepts text queries for songs and music videos. The component should trigger search across multiple platforms when the user submits a query. Use the shadcn-ui Input component from build-template-react. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SearchResults.tsx",
+          "operation": "create",
+          "description": "Create a unified search results display component that shows results from YouTube and other music sources in a single list. Each result should display the source platform icon (frontend/public/assets/generated/youtube-icon.dim_64x64.png for YouTube, frontend/public/assets/generated/music-platform-icon.dim_64x64.png for other sources), title, artist/channel name, and thumbnail. Use the shadcn-ui Card component from build-template-react. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUnifiedSearch.ts",
+          "operation": "create",
+          "description": "Create a custom hook that manages unified search state and coordinates search queries across multiple platforms (YouTube and others). This hook should handle loading states, error handling, and result aggregation. It should call the backend recordSearch method from backend.d.ts to store search history."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the UnifiedSearchBar and SearchResults components into the main application view. Add the components to the existing layout so users can access the unified search interface from the main page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Integrate YouTube Data API v3 to search for music videos and songs, retrieving video metadata including title, channel, thumbnail, and video ID",
+      "acceptanceCriteria": [
+        "YouTube API integration successfully queries and returns search results",
+        "Results include video ID, title, channel name, and thumbnail URL",
+        "API key is configured and requests are properly authenticated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/services/youtubeService.ts",
+          "operation": "create",
+          "description": "Create a service module that integrates with YouTube Data API v3 to search for music videos and songs. The service should make HTTP requests to the YouTube API endpoint, include API key authentication, and parse responses to extract video ID, title, channel name, and thumbnail URL. All API calls must be made from the frontend to avoid CORS issues per the project constraints."
+        },
+        {
+          "path": "frontend/src/types/youtube.ts",
+          "operation": "create",
+          "description": "Define TypeScript interfaces for YouTube API response data including video metadata (video ID, title, channel name, thumbnail URL, description). These types support the YouTube Data API v3 integration."
+        },
+        {
+          "path": "frontend/.env.example",
+          "operation": "create",
+          "description": "Add environment variable template for YouTube API key configuration (VITE_YOUTUBE_API_KEY). This allows proper authentication for YouTube Data API v3 requests."
+        },
+        {
+          "path": "frontend/src/hooks/useUnifiedSearch.ts",
+          "operation": "modify",
+          "description": "Integrate the youtubeService to include YouTube search results in the unified search. Call the YouTube API search function when users submit queries and merge YouTube results with other platform results."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add video playback capability using YouTube embedded player to display and play music videos within the application",
+      "acceptanceCriteria": [
+        "Clicking a YouTube result opens an embedded video player",
+        "Video player supports standard playback controls (play, pause, seek)",
+        "Video player integrates with the existing music player interface"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/YouTubePlayer.tsx",
+          "operation": "create",
+          "description": "Create a YouTube embedded player component that displays and plays music videos using the YouTube IFrame Player API. The component should accept a video ID prop and render the embedded player with standard playback controls (play, pause, seek). The player must comply with YouTube Terms of Service for embedded playback per the project constraints. Use the shadcn-ui Dialog component from build-template-react to display the player in a modal. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useYouTubePlayer.ts",
+          "operation": "create",
+          "description": "Create a custom hook that manages YouTube player state including the currently playing video ID, playback status, and player controls. This hook coordinates between the search results and the YouTube player component."
+        },
+        {
+          "path": "frontend/src/components/SearchResults.tsx",
+          "operation": "modify",
+          "description": "Add click handlers to YouTube search results that open the YouTubePlayer component with the selected video ID. Wire the results to trigger video playback when users click on a YouTube result."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the YouTubePlayer component into the application layout so it can be displayed when users select a video from search results. Ensure the player integrates with the existing music player interface without modifying existing music player controls per the project constraints."
+        }
+      ]
+    }
+  ]
+}

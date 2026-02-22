@@ -1,0 +1,98 @@
+{
+  "kind": "build_request",
+  "title": "Add unified search across YouTube and music platforms with video playback",
+  "projectName": "Unified Music Search",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-6",
+      "text": "Implement a unified search interface that allows users to search for songs and music videos across multiple platforms including YouTube",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "can this app conntect to you tube and all music sites to help unify someones search for there song or music they hope to here"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search interface accepts text input for song or artist queries",
+        "Search results display content from YouTube and other music sources in a unified list",
+        "Each result shows source platform, title, artist, and thumbnail"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Integrate YouTube Data API v3 to search for music videos and songs, retrieving video metadata including title, channel, thumbnail, and video ID",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "can this app conntect to you tube"
+        ]
+      },
+      "acceptanceCriteria": [
+        "YouTube API integration successfully queries and returns search results",
+        "Results include video ID, title, channel name, and thumbnail URL",
+        "API key is configured and requests are properly authenticated"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add video playback capability using YouTube embedded player to display and play music videos within the application",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "possbile video to see"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking a YouTube result opens an embedded video player",
+        "Video player supports standard playback controls (play, pause, seek)",
+        "Video player integrates with the existing music player interface"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Store search history and user preferences in the backend to track which platforms users search and which songs they play",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores search queries with timestamps",
+        "User play history is persisted across sessions",
+        "Data model supports multiple music source platforms"
+      ]
+    }
+  ],
+  "constraints": [
+    "YouTube API integration must use official YouTube Data API v3",
+    "Must comply with YouTube Terms of Service for embedded playback",
+    "All external API calls must be made from the frontend to avoid CORS issues",
+    "Do not modify existing music player controls or track listing features"
+  ],
+  "nonGoals": [
+    "Direct audio file downloads from external platforms",
+    "Offline playback of externally sourced content",
+    "Integration with paid streaming services requiring OAuth (Spotify, Apple Music)",
+    "Real-time synchronization between multiple users",
+    "Mobile app development"
+  ],
+  "imageRequirements": {
+    "required": [
+      "YouTube logo icon for platform identification in search results (youtube-icon.dim_64x64.png)",
+      "Generic music platform icon for other sources in search results (music-platform-icon.dim_64x64.png)",
+      "Search icon for the unified search input field (search-icon.dim_32x32.png)"
+    ],
+    "edits": []
+  }
+}

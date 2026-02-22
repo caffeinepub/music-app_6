@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A music app that integrates with YouTube and other music platforms to provide unified search and playback for songs and videos",
+  "architectural_notes": [
+    "Will require API integrations with YouTube and potentially other music platforms",
+    "Need to handle both audio-only tracks and video content",
+    "Search aggregation will require parallel API calls and result merging"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- YouTube logo icon for platform identification in search results (youtube-icon.dim_64x64.png)\n- Generic music platform icon for other sources in search results (music-platform-icon.dim_64x64.png)\n- Search icon for the unified search input field (search-icon.dim_32x32.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-a-music-player-interface-with-play-pause-skip-forward-backward-progress-bar-and-volume-controls",
+      "title": "Implement a music player interface with play/pause, skip forward/backward, progress bar, and volume controls",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-track-listing-view-that-displays-all-available-music-tracks-with-their-metadata",
+      "title": "Create a track listing view that displays all available music tracks with their metadata",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-cohesive-visual-theme-for-the-music-app-with-a-modern-album-artwork-focused-aesthetic-using-warm-earth-tones-clean-typography-and-card-based-layouts-that-emphasize-cover-art-and-create-an-immersive-listening-experience",
+      "title": "Design a cohesive visual theme for the music app with a modern, album-artwork-focused aesthetic using warm earth tones, clean typography, and card-based layouts that emphasize cover art and create an immersive listening experience",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-unified-search-interface-that-allows-users-to-search-for-songs-and-music-videos-across-multiple-platforms-including-youtube",
+      "title": "Implement a unified search interface that allows users to search for songs and music videos across multiple platforms including YouTube",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-youtube-data-api-v3-to-search-for-music-videos-and-songs-retrieving-video-metadata-including-title-channel-thumbnail-and-video-id",
+      "title": "Integrate YouTube Data API v3 to search for music videos and songs, retrieving video metadata including title, channel, thumbnail, and video ID",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-video-playback-capability-using-youtube-embedded-player-to-display-and-play-music-videos-within-the-application",
+      "title": "Add video playback capability using YouTube embedded player to display and play music videos within the application",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a backend data model to store music tracks with fields for title, artist, album, duration, and audio file reference",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement audio playback functionality that loads and plays music files through the browser",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement integration with YouTube API to search and stream music videos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a unified search interface that queries multiple music platforms (YouTube and others) simultaneously",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add video playback capability to display music videos from external sources",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Store search history and user preferences in the backend to track which platforms users search and which songs they play",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Music App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

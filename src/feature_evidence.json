@@ -1,0 +1,68 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-a-unified-search-interface-that-allows-users-to-search-for-songs-and-music-videos-across-multiple-platforms-including-youtube",
+      "featureTitle": "Implement a unified search interface that allows users to search for songs and music videos across multiple platforms including YouTube",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SearchResults.tsx",
+        "frontend/src/components/UnifiedSearchBar.tsx",
+        "frontend/src/hooks/useUnifiedSearch.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-youtube-data-api-v3-to-search-for-music-videos-and-songs-retrieving-video-metadata-including-title-channel-thumbnail-and-video-id",
+      "featureTitle": "Integrate YouTube Data API v3 to search for music videos and songs, retrieving video metadata including title, channel, thumbnail, and video ID",
+      "files": [
+        "frontend/.env.example",
+        "frontend/src/hooks/useUnifiedSearch.ts",
+        "frontend/src/services/youtubeService.ts",
+        "frontend/src/types/youtube.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-video-playback-capability-using-youtube-embedded-player-to-display-and-play-music-videos-within-the-application",
+      "featureTitle": "Add video playback capability using YouTube embedded player to display and play music videos within the application",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SearchResults.tsx",
+        "frontend/src/components/YouTubePlayer.tsx",
+        "frontend/src/hooks/useYouTubePlayer.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

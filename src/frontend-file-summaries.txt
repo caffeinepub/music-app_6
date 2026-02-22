@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component with header, search interface, results display, footer with attribution, and YouTube player modal integration.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including search history retrieval, user preferences management, and search recording with proper cache invalidation.",
+  "frontend/src/hooks/useUnifiedSearch.ts": "Custom hook managing unified search state, coordinating YouTube API calls, handling loading/error states, and recording searches to backend.",
+  "frontend/src/hooks/useYouTubePlayer.ts": "Zustand store managing YouTube player state including current video ID and player controls (play/close).",
+  "frontend/src/services/youtubeService.ts": "YouTube Data API v3 integration service that searches for music videos using API key authentication and transforms responses into unified search results.",
+  "frontend/src/types/youtube.ts": "TypeScript interfaces for YouTube Data API v3 response structures including search responses, video items, thumbnails, and video metadata.",
+  "frontend/src/types/search.ts": "TypeScript interface for unified search results that normalizes data from multiple platforms (YouTube and others).",
+  "frontend/src/components/UnifiedSearchBar.tsx": "Search input component with icon, loading state, and form submission that triggers unified search across platforms.",
+  "frontend/src/components/SearchResults.tsx": "Grid display of search results with thumbnails, metadata, platform badges, play buttons, and click handlers to open YouTube player with fixed Tailwind v3 class names and proper expression statements.",
+  "frontend/src/components/YouTubePlayer.tsx": "Modal dialog component that embeds YouTube IFrame Player API for video playback with autoplay and standard controls.",
+  "frontend/src/index.css": "Global styles with OKLCH color system using purple/violet theme (280° hue) for both light and dark modes with proper contrast ratios.",
+  "frontend/.env.example": "Environment variable template for YouTube Data API v3 key configuration with instructions for obtaining credentials."
+}
